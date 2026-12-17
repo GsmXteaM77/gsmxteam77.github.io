@@ -228,13 +228,35 @@ footer a:hover{text-decoration:underline}
     }
   },66);
 })();
-// terminal mengetik per karakter, loop halus
+// terminal mengetik sendiri, skrip berganti-ganti, loop tanpa henti
 (function(){
-  var lines=[
-    ['whoami','CrackMe77 — reverse engineer',''],
-    ['cat /proc/version','Linux 6.12 · android16 · Samsung SM-X115','s'],
-    ['ksud --version','KernelSU Samsung samsung-v2.12 # RKP/KDP/DEFEX dipertahankan','a'],
-    ['./analyze --target software','membongkar, memahami, membangun ulang…','c']
+  var scripts=[
+    [
+      ['whoami','CrackMe77 — reverse engineer',''],
+      ['cat /proc/version','Linux 6.12 · android16 · Samsung SM-X115','s'],
+      ['ksud --version','KernelSU Samsung samsung-v2.12 # RKP/KDP/DEFEX dipertahankan','a'],
+      ['./analyze --target software','membongkar, memahami, membangun ulang…','c']
+    ],
+    [
+      ['ghidra --headless analyze target.apk','decompile selesai: 1.284 fungsi terpetakan','s'],
+      ['strings libnative.so | grep -i key','0x0042F1A0  nativeCheckSignature','a'],
+      ['xxd -l 64 libnative.so','7f 45 4c 46 02 01 01 00  .ELF....','c']
+    ],
+    [
+      ['frida-trace -U -i "open*" com.example.app','open("/data/data/.../config") = 3','s'],
+      ['frida -U -l hook.js com.example.app','[*] hook terpasang, menunggu panggilan…','a'],
+      ['adb shell getprop ro.build.fingerprint','samsung/gta9wifi/gta9wifi:16/...','c']
+    ],
+    [
+      ['x64dbg target.exe','breakpoint di 0x4012A0 — EntryPoint','s'],
+      ['bp ws2_32.connect','breakpoint aktif, jalankan (F9)…','a'],
+      ['dump memory 0x402000 0x200','tersimpan ke dump.bin — siap dianalisis','c']
+    ],
+    [
+      ['pkg install python rust clang','termux: semua paket terpasang ✓','s'],
+      ['git log --oneline -3','b4b83ca merge PR #14 · 72c1429 rilis samsung-v2.12','a'],
+      ['su -c "ksud feature list"','selinux_hide · kernel_umount · su_compat','c']
+    ]
   ];
   var out=document.getElementById('termout');
   var cursor='<span class="cursor"></span>';
@@ -249,12 +271,12 @@ footer a:hover{text-decoration:underline}
     out.innerHTML=h;
   }
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-    render(lines.map(function(l){return [l[0],l[1],l[2]];}),'');
+    render(scripts[0].map(function(l){return [l[0],l[1],l[2]];}),'');
     return;
   }
-  var done=[],li=0;
+  var done=[],si=0,li=0;
   function typeCmd(){
-    var cmd=lines[li][0],i=0;
+    var cmd=scripts[si][li][0],i=0;
     (function step(){
       render(done,cmd.slice(0,i));
       if(i<cmd.length){i++;setTimeout(step,38+Math.random()*55);}
@@ -262,12 +284,16 @@ footer a:hover{text-decoration:underline}
     })();
   }
   function showOut(){
-    done.push([lines[li][0],lines[li][1],lines[li][2]]);
+    var l=scripts[si][li];
+    done.push([l[0],l[1],l[2]]);
     li++;
-    if(li<lines.length){render(done,'');setTimeout(typeCmd,650);}
+    if(li<scripts[si].length){render(done,'');setTimeout(typeCmd,650);}
     else{
       render(done,'');
-      setTimeout(function(){done=[];li=0;render(done,'');setTimeout(typeCmd,500);},5200);
+      setTimeout(function(){
+        done=[];li=0;si=(si+1)%scripts.length;
+        render(done,'');setTimeout(typeCmd,500);
+      },5200);
     }
   }
   render(done,'');
