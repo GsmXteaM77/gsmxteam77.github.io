@@ -50,6 +50,9 @@ h1 .grad{background:linear-gradient(92deg,var(--neon),var(--neon2) 55%,var(--vio
 .bio b{color:var(--neon);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 @media(max-width:760px){.chips{justify-content:center}}
+.chip a{color:inherit;text-decoration:none}
+.chip{transition:transform .15s,border-color .15s,background .15s}
+.chip:hover{transform:translateY(-2px);border-color:var(--neon);background:rgba(0,255,200,.14)}
 .chip{font-family:var(--mono);font-size:.78rem;color:var(--neon);border:1px solid var(--line);background:rgba(0,255,200,.05);padding:5px 12px;border-radius:999px}
 .chip.b{color:var(--neon2);border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.06)}
 .chip.v{color:var(--violet);border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.06)}
@@ -123,8 +126,8 @@ footer a:hover{text-decoration:underline}
     <div class="handle">@GsmXteaM77</div>
     <p class="bio"><b>I Like Reverse Engineering Software.</b> Membongkar cara kerja sistem dari dalam — kernel Android, root, dan alat-alat untuk perangkat Samsung.</p>
     <div class="chips">
-      <span class="chip">KernelSU</span><span class="chip b">Android</span><span class="chip">Ghidra</span>
-      <span class="chip v">Frida</span><span class="chip b">x64dbg</span><span class="chip">MT Manager</span><span class="chip v">Termux</span>
+      <span class="chip"><a href="https://kernelsu.org" target="_blank" rel="noopener">KernelSU</a></span><span class="chip b"><a href="https://www.android.com" target="_blank" rel="noopener">Android</a></span><span class="chip"><a href="https://ghidra-sre.org" target="_blank" rel="noopener">Ghidra</a></span>
+      <span class="chip v"><a href="https://frida.re" target="_blank" rel="noopener">Frida</a></span><span class="chip b"><a href="https://x64dbg.com" target="_blank" rel="noopener">x64dbg</a></span><span class="chip"><a href="https://mt2.cn" target="_blank" rel="noopener">MT Manager</a></span><span class="chip v"><a href="https://termux.dev" target="_blank" rel="noopener">Termux</a></span>
     </div>
     <div class="cta">
       <a class="btn primary" href="#proyek">Lihat Proyek</a>
