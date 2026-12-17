@@ -228,21 +228,50 @@ footer a:hover{text-decoration:underline}
     }
   },66);
 })();
-// terminal mengetik
+// terminal mengetik per karakter, loop halus
 (function(){
   var lines=[
-    ['<span class="p">$</span> whoami','CrackMe77 — reverse engineer'],
-    ['<span class="p">$</span> cat /proc/version','<span class="s">Linux 6.12 · android16 · Samsung SM-X115</span>'],
-    ['<span class="p">$</span> ksud --version','<span class="a">KernelSU Samsung samsung-v2.12</span> <span class="c"># RKP/KDP/DEFEX dipertahankan</span>'],
-    ['<span class="p">$</span> ./analyze --target software','<span class="c">membongkar, memahami, membangun ulang…</span>']
+    ['whoami','CrackMe77 — reverse engineer',''],
+    ['cat /proc/version','Linux 6.12 · android16 · Samsung SM-X115','s'],
+    ['ksud --version','KernelSU Samsung samsung-v2.12 # RKP/KDP/DEFEX dipertahankan','a'],
+    ['./analyze --target software','membongkar, memahami, membangun ulang…','c']
   ];
-  var out=document.getElementById('termout'),li=0;
-  function typeLine(){
-    if(li>=lines.length){out.innerHTML+='<span class="p">$</span> <span class="cursor"></span>';return;}
-    out.innerHTML+=lines[li][0]+'\n';
-    setTimeout(function(){out.innerHTML+=lines[li][1]+'\n';li++;setTimeout(typeLine,420);},520);
+  var out=document.getElementById('termout');
+  var cursor='<span class="cursor"></span>';
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function render(done,partial){
+    var h='';
+    done.forEach(function(l){
+      h+='<span class="p">$</span> '+esc(l[0])+'\n';
+      if(l[1]!==null)h+=(l[2]?'<span class="'+l[2]+'">':'')+esc(l[1])+(l[2]?'</span>':'')+'\n';
+    });
+    if(partial!==null)h+='<span class="p">$</span> '+esc(partial)+cursor;
+    out.innerHTML=h;
   }
-  typeLine();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    render(lines.map(function(l){return [l[0],l[1],l[2]];}),'');
+    return;
+  }
+  var done=[],li=0;
+  function typeCmd(){
+    var cmd=lines[li][0],i=0;
+    (function step(){
+      render(done,cmd.slice(0,i));
+      if(i<cmd.length){i++;setTimeout(step,38+Math.random()*55);}
+      else setTimeout(showOut,480);
+    })();
+  }
+  function showOut(){
+    done.push([lines[li][0],lines[li][1],lines[li][2]]);
+    li++;
+    if(li<lines.length){render(done,'');setTimeout(typeCmd,650);}
+    else{
+      render(done,'');
+      setTimeout(function(){done=[];li=0;render(done,'');setTimeout(typeCmd,500);},5200);
+    }
+  }
+  render(done,'');
+  setTimeout(typeCmd,600);
 })();
 // strip hex acak
 (function(){
